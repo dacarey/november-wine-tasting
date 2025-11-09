@@ -1,0 +1,59 @@
+<%- include('../partials/header', { title: 'Order Confirmed - November Wine Tasting', cartCount: 0 }) %>
+
+<div class="container mx-auto px-4 py-12">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+      <div class="mb-6">
+        <svg class="w-20 h-20 mx-auto text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+
+      <h1 class="text-4xl font-bold text-gray-800 mb-4">Order Confirmed!</h1>
+
+      <% if (orderNumber) { %>
+        <p class="text-gray-600 mb-6">
+          Your order <span class="font-semibold text-burgundy-700">#<%= orderNumber %></span> has been successfully placed.
+        </p>
+      <% } else { %>
+        <p class="text-gray-600 mb-6">
+          Your order has been successfully placed.
+        </p>
+      <% } %>
+
+      <div class="bg-gray-50 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">What's Next?</h2>
+        <ul class="text-left text-gray-700 space-y-2">
+          <li class="flex items-start">
+            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>You will receive an order confirmation email shortly</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>Your wines will be carefully packed and dispatched</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>You'll receive tracking information once your order ships</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="text-gray-600 mb-8">
+        Thank you for attending our November Wine Tasting event and supporting our collection!
+      </p>
+
+      <a href="/" class="inline-block bg-burgundy-700 text-white py-3 px-8 rounded-lg hover:bg-burgundy-800 transition-colors duration-300 font-semibold">
+        Continue Shopping
+      </a>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

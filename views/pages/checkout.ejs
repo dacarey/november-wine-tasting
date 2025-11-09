@@ -1,0 +1,124 @@
+<%- include('../partials/header', { title: 'Checkout - November Wine Tasting', cartCount: cart.itemCount }) %>
+
+<div class="container mx-auto px-4 py-12">
+  <h1 class="text-4xl font-bold text-gray-800 mb-8">Checkout</h1>
+
+  <% if (error) { %>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+      <p><%= error %></p>
+    </div>
+  <% } %>
+
+  <% if (!cart.items || cart.items.length === 0) { %>
+    <div class="bg-white rounded-lg shadow-md p-12 text-center">
+      <p class="text-xl text-gray-700 mb-6">Your cart is empty. Please add items before checking out.</p>
+      <a href="/" class="inline-block bg-burgundy-700 text-white py-3 px-8 rounded-lg hover:bg-burgundy-800 transition-colors duration-300 font-semibold">
+        Browse Wines
+      </a>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Test Checkout</h2>
+          <div class="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded mb-6">
+            <p class="font-semibold mb-2">SIT Testing Environment</p>
+            <p class="text-sm">This is a test checkout page. In production, you would integrate with a payment gateway for secure payment processing.</p>
+          </div>
+
+          <form action="/checkout/process" method="POST">
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-gray-800 mb-4">Billing Information</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label for="firstName" class="block text-gray-700 mb-2">First Name</label>
+                  <input type="text" id="firstName" name="firstName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+                <div>
+                  <label for="lastName" class="block text-gray-700 mb-2">Last Name</label>
+                  <input type="text" id="lastName" name="lastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="email" class="block text-gray-700 mb-2">Email</label>
+                  <input type="email" id="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="address" class="block text-gray-700 mb-2">Address</label>
+                  <input type="text" id="address" name="address" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+                <div>
+                  <label for="city" class="block text-gray-700 mb-2">City</label>
+                  <input type="text" id="city" name="city" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+                <div>
+                  <label for="postcode" class="block text-gray-700 mb-2">Postcode</label>
+                  <input type="text" id="postcode" name="postcode" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-burgundy-600">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-gray-800 mb-4">Payment Method</h3>
+              <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded">
+                <p class="text-sm">
+                  <strong>Note:</strong> Payment processing requires integration with a payment gateway.
+                  For testing purposes, clicking "Place Order" will simulate a successful payment.
+                </p>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-burgundy-700 text-white py-4 px-6 rounded-lg hover:bg-burgundy-800 transition-colors duration-300 font-semibold text-lg">
+              Place Order - £<%= cart.total.toFixed(2) %>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-md p-6 sticky top-4">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Order Summary</h2>
+
+          <div class="space-y-4 mb-6">
+            <% cart.items.forEach(item => { %>
+              <div class="flex items-center space-x-3">
+                <% if (item.image) { %>
+                  <img src="<%= item.image %>" alt="<%= item.name %>" class="w-16 h-16 object-contain">
+                <% } else { %>
+                  <div class="w-16 h-16 bg-gray-200 flex items-center justify-center rounded">
+                    <svg class="w-8 h-8 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                    </svg>
+                  </div>
+                <% } %>
+                <div class="flex-1">
+                  <p class="font-semibold text-gray-800 text-sm"><%= item.name %></p>
+                  <p class="text-gray-600 text-xs">Qty: <%= item.quantity %></p>
+                </div>
+                <p class="font-semibold text-gray-800">£<%= item.totalPrice.toFixed(2) %></p>
+              </div>
+            <% }); %>
+          </div>
+
+          <div class="border-t border-gray-300 pt-4 space-y-3">
+            <div class="flex justify-between text-gray-700">
+              <span>Subtotal</span>
+              <span>£<%= cart.subtotal.toFixed(2) %></span>
+            </div>
+            <div class="flex justify-between text-gray-700">
+              <span>Shipping</span>
+              <span><%= cart.shipping > 0 ? '£' + cart.shipping.toFixed(2) : 'FREE' %></span>
+            </div>
+            <div class="border-t border-gray-300 pt-3">
+              <div class="flex justify-between text-xl font-bold text-gray-800">
+                <span>Total</span>
+                <span>£<%= cart.total.toFixed(2) %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
